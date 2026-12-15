@@ -191,18 +191,98 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // 6. CTA クリックイベント計測（アナリティクス連携用）
+  // 6. CTA クリック & Metaピクセル イベント計測
   // ==========================================
-  document.querySelectorAll('.js-cta').forEach(link => {
-    link.addEventListener('click', () => {
-      const ctaType = link.dataset.cta || 'unknown';
-      const loc = link.dataset.loc || 'general';
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'conversion', {
-          event_category: 'CTA',
-          event_label: `${ctaType}_${loc}`
+  const safeSessionGet = (key) => {
+    try { return window.sessionStorage.getItem(key); } catch { return null; }
+  };
+  const safeSessionSet = (key, val) => {
+    try { window.sessionStorage.setItem(key, val); } catch { /* ignore */ }
+  };
+
+  let memoryLeadSent = false;
+  const trackMeta = (ctaType, loc) => {
+    if (typeof window.fbq !== 'function') return;
+
+    const ctaEventMap = {
+      reserve: ['Schedule', 'ReserveClick', 'web_reserve'],
+      line: ['Contact', 'LineClick', 'line_consult'],
+      tel: ['Contact', 'TelClick', 'tel_call']
+    };
+    const mapped = ctaEventMap[ctaType];
+    if (!mapped) return;
+
+    const [standardEvent, customEvent, contentName] = mapped;
+    window.fbq('track', standardEvent, {
+      content_name: contentName,
+      content_category: ctaType,
+      cta_location: loc
+    });
+    window.fbq('trackCustom', customEvent, {
+      cta_location: loc
+    });
+
+    if (!memoryLeadSent && !safeSessionGet('morise_meta_lead_sent')) {
+      memoryLeadSent = true;
+      safeSessionSet('morise_meta_lead_sent', '1');
+      window.fbq('track', 'Lead', {
+        content_name: contentName,
+        content_category: ctaType,
+        cta_location: loc
+      });
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('.js-cta');
+    if (!link) return;
+    const ctaType = link.dataset.cta || 'unknown';
+    const loc = link.dataset.loc || 'general';
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', {
+        event_category: 'CTA',
+        event_label: `${ctaType}_${loc}`
+      });
+    }
+    trackMeta(ctaType, loc);
+  });
+
+  // 価格セクション閲覧・スクロール深度のMeta計測（高関心層オーディエンス用）
+  const priceSection = document.getElementById('price');
+  if (priceSection && 'IntersectionObserver' in window) {
+    let priceViewed = Boolean(safeSessionGet('morise_meta_price_viewed'));
+    if (!priceViewed) {
+      const priceObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !priceViewed) {
+            priceViewed = true;
+            safeSessionSet('morise_meta_price_viewed', '1');
+            if (typeof window.fbq === 'function') {
+              window.fbq('track', 'ViewContent', {
+                content_name: 'price_section',
+                content_category: 'pricing'
+              });
+            }
+            obs.unobserve(entry.target);
+          }
         });
+      }, { threshold: 0.25 });
+      priceObserver.observe(priceSection);
+    }
+  }
+
+  const firedScrollDepths = new Set();
+  window.addEventListener('scroll', () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight <= 0) return;
+    const pct = Math.round((window.scrollY / docHeight) * 100);
+    [50, 75].forEach(depth => {
+      if (pct >= depth && !firedScrollDepths.has(depth)) {
+        firedScrollDepths.add(depth);
+        if (typeof window.fbq === 'function') {
+          window.fbq('trackCustom', 'EngagedScroll', { depth: `${depth}%` });
+        }
       }
     });
-  });
+  }, { passive: true });
 });
