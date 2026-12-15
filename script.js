@@ -239,15 +239,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const ctaType = link.dataset.cta || 'unknown';
     const loc = link.dataset.loc || 'general';
     if (typeof window.gtag === 'function') {
+      window.gtag('event', `${ctaType}_click`, {
+        cta_type: ctaType,
+        cta_location: loc
+      });
       window.gtag('event', 'conversion', {
         event_category: 'CTA',
         event_label: `${ctaType}_${loc}`
       });
     }
+    if (typeof window.clarity === 'function') {
+      window.clarity('set', 'cta_type', ctaType);
+      window.clarity('set', 'cta_location', loc);
+      window.clarity('event', `${ctaType}_click`);
+    }
     trackMeta(ctaType, loc);
   });
 
-  // 価格セクション閲覧・スクロール深度のMeta計測（高関心層オーディエンス用）
+  // 価格セクション閲覧・スクロール深度のGA4/Clarity/Meta計測（高関心層オーディエンス用）
   const priceSection = document.getElementById('price');
   if (priceSection && 'IntersectionObserver' in window) {
     let priceViewed = Boolean(safeSessionGet('morise_meta_price_viewed'));
@@ -257,6 +266,12 @@ document.addEventListener('DOMContentLoaded', () => {
           if (entry.isIntersecting && !priceViewed) {
             priceViewed = true;
             safeSessionSet('morise_meta_price_viewed', '1');
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'price_view', { section: 'price' });
+            }
+            if (typeof window.clarity === 'function') {
+              window.clarity('event', 'price_view');
+            }
             if (typeof window.fbq === 'function') {
               window.fbq('track', 'ViewContent', {
                 content_name: 'price_section',
