@@ -827,19 +827,19 @@ section { position: relative; }
   color: var(--ink);
 }
 
-/* スッキリ3プラン横並びカード */
+/* スッキリ2プラン横並びカード（通常・ファスト） */
 .fv-offer__plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .52rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
 }
 .fv-plan {
   min-width: 0;
   background: #fff;
-  border-radius: .85rem;
+  border-radius: .9rem;
   overflow: hidden;
   border: 1px solid #ece0eb;
-  box-shadow: 0 3px 10px rgba(100, 60, 110, 0.05);
+  box-shadow: 0 3px 12px rgba(100, 60, 110, 0.06);
   display: flex;
   flex-direction: column;
   text-decoration: none;
@@ -848,22 +848,15 @@ section { position: relative; }
 @media (hover: hover) {
   .fv-plan:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(100, 60, 110, 0.11);
+    box-shadow: 0 6px 18px rgba(100, 60, 110, 0.12);
   }
 }
-.fv-plan--single {
-  border-color: #a9e2db;
-}
 .fv-plan__head {
-  padding: .42rem .2rem;
-  font-size: clamp(1.04rem, 2.95vw, 1.38rem);
+  padding: .48rem .4rem;
+  font-size: clamp(1.18rem, 3.3vw, 1.5rem);
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
-}
-.fv-plan--single .fv-plan__head {
-  background: linear-gradient(135deg, #e2f6f3, #d2f0eb);
-  color: var(--mint-dark);
 }
 .fv-plan--normal .fv-plan__head {
   background: linear-gradient(135deg, #fbe8f4, #f6d5ea);
@@ -874,7 +867,7 @@ section { position: relative; }
   color: #363059;
 }
 .fv-plan__body {
-  padding: .52rem .2rem .62rem;
+  padding: .62rem .4rem .72rem;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -882,44 +875,58 @@ section { position: relative; }
   align-items: center;
 }
 .fv-plan__tag {
-  font-size: clamp(.86rem, 2.35vw, 1.08rem);
+  display: inline-block;
+  padding: .1rem .65rem;
+  border-radius: 999px;
+  font-size: clamp(.94rem, 2.55vw, 1.15rem);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.35;
   white-space: nowrap;
 }
-.fv-plan__tag--mint { color: var(--mint-dark); }
-.fv-plan__tag--pink { color: #b5154e; }
-.fv-plan__tag--lav { color: #6353b0; }
+.fv-plan__tag--pink {
+  background: #fdf0f7;
+  color: #b5154e;
+}
+.fv-plan__tag--lav {
+  background: #f2f0fe;
+  color: #5e4ea8;
+}
 .fv-plan__price {
-  margin-top: .22rem;
+  margin-top: .28rem;
   color: #a81047;
   line-height: 1.05;
   white-space: nowrap;
 }
 .fv-plan__approx {
-  font-size: clamp(.92rem, 2.5vw, 1.18rem);
+  font-size: clamp(1rem, 2.75vw, 1.28rem);
   font-weight: 900;
-  margin-right: .05rem;
+  margin-right: .06rem;
 }
 .fv-plan__price strong {
   font-family: "Noto Sans JP", sans-serif;
-  font-size: clamp(1.7rem, 4.9vw, 2.6rem);
+  font-size: clamp(2.2rem, 6.2vw, 3.2rem);
   font-weight: 900;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
 }
 .fv-plan__yen {
-  font-size: clamp(.95rem, 2.6vw, 1.28rem);
+  font-size: clamp(1.08rem, 2.95vw, 1.45rem);
   font-weight: 900;
-  margin-left: .04rem;
+  margin-left: .05rem;
+}
+.fv-plan__per {
+  font-size: clamp(.95rem, 2.55vw, 1.22rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-left: .08rem;
 }
 .fv-plan__meta {
-  margin-top: .34rem;
-  padding-top: .32rem;
+  margin-top: .42rem;
+  padding-top: .38rem;
   width: 88%;
   border-top: 1px dashed #ebe3ee;
-  font-size: clamp(.86rem, 2.35vw, 1.1rem);
-  line-height: 1.3;
-  color: var(--sub);
+  font-size: clamp(.98rem, 2.65vw, 1.2rem);
+  line-height: 1.35;
+  color: var(--text);
   white-space: nowrap;
 }
 .fv-plan__meta strong {
@@ -927,8 +934,8 @@ section { position: relative; }
   font-weight: 900;
 }
 .fv-plan__meta span {
-  font-size: .85em;
-  margin-left: .08rem;
+  font-size: .88em;
+  color: var(--sub);
 }
 
 /* 過去矯正5万円割引 スリム誘導リンク */
@@ -1008,9 +1015,9 @@ section { position: relative; }
     margin: .15rem 0 1.15rem;
     padding: 1.15rem 1.2rem 1rem;
   }
-  .fv-offer__plans { gap: 1.1rem; }
-  .fv-plan__head { padding: .6rem .4rem; }
-  .fv-plan__body { padding: .95rem .5rem 1.05rem; }
+  .fv-offer__plans { gap: 1.4rem; }
+  .fv-plan__head { padding: .62rem .5rem; }
+  .fv-plan__body { padding: 1.05rem .8rem 1.15rem; }
   .fv-discount-link {
     margin-top: 1.15rem;
     padding: .68rem 1.4rem;
