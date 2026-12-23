@@ -106,6 +106,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 
 .sp-only { display: inline; }
 .pc-only { display: none; }
+.u-nowrap { white-space: nowrap; }
 @media (min-width: 768px) {
   .sp-only { display: none; }
   .pc-only { display: inline; }
@@ -661,129 +662,208 @@ section { position: relative; }
   }
 }
 
-/* FV キャンペーン＆月々料金カード */
+/* FV キャンペーン＆月々料金カード（スッキリ3プラン構成） */
 .fv-offer {
   position: relative;
   z-index: 2;
-  padding: 0 1rem 1.4rem;
-  margin-top: -.4rem;
+  padding: .6rem 1rem 1.4rem;
+  margin-top: -.2rem;
   background: #fff;
 }
 .fv-offer__card {
   position: relative;
-  margin-top: 1rem;
-  background: linear-gradient(180deg, #ffffff 0%, #fff9fc 100%);
+  margin-top: 1.4rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
   border: 1.5px solid #d5be8a;
-  border-radius: 1.2rem;
-  padding: 1.55rem .75rem 1.05rem;
+  border-radius: 1.3rem;
+  padding: 2.2rem .85rem 1.15rem;
   text-align: center;
-  box-shadow: 0 8px 26px rgba(190, 120, 160, 0.12);
+  box-shadow: 0 8px 26px rgba(190, 120, 160, 0.11);
 }
 .fv-offer__scarcity {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .45rem;
-  max-width: 100%;
-  margin: -2.85rem auto .55rem;
-  padding: .4rem 1.35rem;
-  border-radius: 4px;
+  gap: .55rem;
+  max-width: calc(100% - 1.6rem);
+  padding: .42rem 1.35rem;
+  border-radius: 999px;
   background: linear-gradient(135deg, #b5154e 0%, #d42b68 100%);
   border: 1.5px solid #f0d28b;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(181, 21, 78, 0.28);
+  box-shadow: 0 4px 14px rgba(181, 21, 78, 0.25);
   white-space: nowrap;
 }
 .fv-offer__period {
-  font-size: clamp(1.05rem, 3vw, 1.3rem);
+  font-size: clamp(1.04rem, 2.95vw, 1.32rem);
   font-weight: 700;
-  letter-spacing: .03em;
+  letter-spacing: .02em;
+}
+.fv-offer__period em {
+  font-style: normal;
+  font-size: 1.18em;
+  color: #fff6a1;
+  font-weight: 900;
+  margin: 0 .04rem;
 }
 .fv-offer__limit {
-  font-size: clamp(1.25rem, 3.6vw, 1.65rem);
+  font-size: clamp(1.12rem, 3.2vw, 1.45rem);
   font-weight: 900;
-  letter-spacing: .04em;
+  letter-spacing: .03em;
   color: #fff6a1;
   line-height: 1;
+  padding-left: .55rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.42);
 }
 .fv-offer__limit em {
   font-style: normal;
-  font-size: 1.3em;
+  font-size: 1.24em;
   color: #fff;
-  margin: 0 .06rem;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  margin: 0 .04rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
 }
 
-.fv-offer__discount {
-  display: flex;
+/* 最安フック（月々 約4,400円〜） */
+.fv-hero-price {
+  display: block;
+  margin: .1rem 0 .75rem;
+  padding: .78rem .65rem .68rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #edf9f7 0%, #ffffff 52%, #fff5fa 100%);
+  border: 1.5px solid #96dcd3;
+  box-shadow: 0 4px 16px rgba(42, 168, 155, 0.11);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+@media (hover: hover) {
+  .fv-hero-price:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(42, 168, 155, 0.17);
+  }
+}
+.fv-hero-price__eyebrow {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
   flex-wrap: wrap;
+  gap: .36rem;
+  font-size: clamp(1.08rem, 3.05vw, 1.36rem);
+  font-weight: 700;
+  color: #165d55;
+  letter-spacing: .02em;
 }
-.fv-offer__target {
+.fv-hero-price__new {
   display: inline-block;
-  background: #b5154e;
+  background: linear-gradient(135deg, #1ea395 0%, #27b5a6 100%);
   color: #fff;
-  font-size: clamp(1.05rem, 3vw, 1.3rem);
-  font-weight: 700;
-  padding: .28rem .95rem;
-  border-radius: 4px;
+  font-size: .84em;
+  font-weight: 900;
+  padding: .12rem .58rem;
+  border-radius: 999px;
+  line-height: 1.3;
   letter-spacing: .04em;
+  box-shadow: 0 2px 6px rgba(30, 163, 149, 0.28);
 }
-.fv-offer__off {
-  font-family: "Noto Sans JP", sans-serif;
-  font-size: clamp(1.85rem, 5.2vw, 2.6rem);
-  font-weight: 900;
-  color: #a81047;
-  line-height: 1.05;
-  letter-spacing: -.01em;
-}
-.fv-offer__off em {
-  font-style: normal;
-  font-size: 1.25em;
-  font-weight: 900;
-  margin-right: .04em;
-}
-
-.fv-offer__bar {
-  margin: .5rem auto .75rem;
-  padding: .26rem 1rem;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #fdebf5 0%, #f7cce7 50%, #fdebf5 100%);
-  color: #8f1042;
-  font-size: clamp(1.08rem, 3.1vw, 1.38rem);
+.fv-hero-price__guar {
+  display: inline-block;
+  background: #fff;
+  color: #8a6d32;
+  border: 1px solid #dcc491;
+  font-size: .82em;
   font-weight: 700;
-  letter-spacing: .08em;
+  padding: .08rem .58rem;
+  border-radius: 999px;
+  line-height: 1.35;
+}
+.fv-hero-price__main {
+  margin-top: .34rem;
+  color: #b5124e;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+.fv-hero-price__label {
+  font-size: clamp(1.28rem, 3.7vw, 1.72rem);
+  font-weight: 900;
+  color: var(--ink);
+  margin-right: .22rem;
+}
+.fv-hero-price__hl {
+  display: inline-block;
+  padding: 0 .14em .04em;
+  background: linear-gradient(transparent 66%, #ffea8a 66%, #ffea8a 96%, transparent 96%);
+  border-radius: 2px;
+}
+.fv-hero-price__approx {
+  font-size: clamp(1.32rem, 3.8vw, 1.8rem);
+  font-weight: 900;
+  margin-right: .06rem;
+}
+.fv-hero-price__main strong {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: clamp(3.3rem, 9.6vw, 4.9rem);
+  font-weight: 900;
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 10px rgba(181, 18, 78, 0.12);
+}
+.fv-hero-price__yen {
+  font-size: clamp(1.52rem, 4.3vw, 2.15rem);
+  font-weight: 900;
+  margin-left: .06rem;
+}
+.fv-hero-price__sub {
+  margin-top: .34rem;
+  font-size: clamp(.92rem, 2.55vw, 1.18rem);
+  font-weight: 700;
+  color: var(--mint-dark);
+  line-height: 1.4;
+}
+.fv-hero-price__sub strong {
+  font-size: 1.12em;
+  font-weight: 900;
+  color: var(--ink);
 }
 
+/* スッキリ3プラン横並びカード */
 .fv-offer__plans {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: .65rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .52rem;
 }
 .fv-plan {
   min-width: 0;
   background: #fff;
-  border-radius: .9rem;
+  border-radius: .85rem;
   overflow: hidden;
-  border: 1px solid #ecdae9;
-  box-shadow: 0 4px 14px rgba(100, 60, 110, 0.06);
+  border: 1px solid #ece0eb;
+  box-shadow: 0 3px 10px rgba(100, 60, 110, 0.05);
   display: flex;
   flex-direction: column;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+@media (hover: hover) {
+  .fv-plan:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(100, 60, 110, 0.11);
+  }
+}
+.fv-plan--single {
+  border-color: #a9e2db;
 }
 .fv-plan__head {
-  padding: .45rem .3rem;
-  font-size: clamp(1.12rem, 3.2vw, 1.5rem);
+  padding: .42rem .2rem;
+  font-size: clamp(1.04rem, 2.95vw, 1.38rem);
   font-weight: 700;
   line-height: 1.25;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .35rem;
-  flex-wrap: wrap;
+  white-space: nowrap;
+}
+.fv-plan--single .fv-plan__head {
+  background: linear-gradient(135deg, #e2f6f3, #d2f0eb);
+  color: var(--mint-dark);
 }
 .fv-plan--normal .fv-plan__head {
   background: linear-gradient(135deg, #fbe8f4, #f6d5ea);
@@ -793,85 +873,117 @@ section { position: relative; }
   background: linear-gradient(135deg, #ebe8fc, #dcd6fa);
   color: #363059;
 }
-.fv-plan__soon {
-  display: inline-block;
-  background: #7b66c6;
-  color: #fff;
-  font-size: .9rem;
-  font-weight: 700;
-  padding: .1rem .5rem;
-  border-radius: 3px;
-  line-height: 1.3;
-}
 .fv-plan__body {
-  padding: .6rem .4rem .75rem;
+  padding: .52rem .2rem .62rem;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
 }
-.fv-plan__label {
-  font-size: clamp(1rem, 2.8vw, 1.22rem);
+.fv-plan__tag {
+  font-size: clamp(.86rem, 2.35vw, 1.08rem);
   font-weight: 700;
-  color: var(--ink);
-  letter-spacing: .04em;
+  line-height: 1.25;
+  white-space: nowrap;
 }
+.fv-plan__tag--mint { color: var(--mint-dark); }
+.fv-plan__tag--pink { color: #b5154e; }
+.fv-plan__tag--lav { color: #6353b0; }
 .fv-plan__price {
-  margin-top: .15rem;
+  margin-top: .22rem;
   color: #a81047;
   line-height: 1.05;
   white-space: nowrap;
 }
 .fv-plan__approx {
-  font-size: clamp(1.05rem, 2.9vw, 1.35rem);
+  font-size: clamp(.92rem, 2.5vw, 1.18rem);
   font-weight: 900;
-  margin-right: .1rem;
+  margin-right: .05rem;
 }
 .fv-plan__price strong {
   font-family: "Noto Sans JP", sans-serif;
-  font-size: clamp(2.15rem, 6.4vw, 3.4rem);
+  font-size: clamp(1.7rem, 4.9vw, 2.6rem);
   font-weight: 900;
-  letter-spacing: -.02em;
+  letter-spacing: -.03em;
 }
 .fv-plan__yen {
-  font-size: clamp(1.15rem, 3.2vw, 1.65rem);
+  font-size: clamp(.95rem, 2.6vw, 1.28rem);
   font-weight: 900;
-  margin-left: .06rem;
+  margin-left: .04rem;
 }
 .fv-plan__meta {
-  margin-top: .45rem;
-  padding-top: .4rem;
-  border-top: 1px dashed #e6dde9;
-  font-size: clamp(.95rem, 2.55vw, 1.18rem);
-  line-height: 1.42;
-  color: var(--text);
+  margin-top: .34rem;
+  padding-top: .32rem;
+  width: 88%;
+  border-top: 1px dashed #ebe3ee;
+  font-size: clamp(.86rem, 2.35vw, 1.1rem);
+  line-height: 1.3;
+  color: var(--sub);
+  white-space: nowrap;
 }
 .fv-plan__meta strong {
   color: var(--ink);
   font-weight: 900;
 }
-
-.fv-offer__check {
-  margin-top: .75rem;
-  display: inline-block;
-  background: #f6f3fb;
-  border: 1px solid #e2daf0;
-  border-radius: 4px;
-  padding: .36rem 1.2rem;
-  font-size: clamp(1.05rem, 3vw, 1.28rem);
-  font-weight: 700;
-  color: var(--ink);
+.fv-plan__meta span {
+  font-size: .85em;
+  margin-left: .08rem;
 }
-.fv-offer__check strong {
+
+/* 過去矯正5万円割引 スリム誘導リンク */
+.fv-discount-link {
+  margin-top: .78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .52rem .9rem;
+  border-radius: 999px;
+  background: #fdf2f8;
+  border: 1px solid #f2c4df;
+  color: var(--ink);
+  transition: background .18s ease, border-color .18s ease;
+}
+@media (hover: hover) {
+  .fv-discount-link:hover {
+    background: #fce7f3;
+    border-color: var(--magenta);
+  }
+}
+.fv-discount-link__text {
+  font-size: clamp(1.02rem, 2.85vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.fv-discount-link__text em {
+  font-style: normal;
+  font-size: .9em;
+  font-weight: 500;
+  color: var(--text);
+}
+.fv-discount-link__text strong {
   color: #a81047;
   font-weight: 900;
 }
+.fv-discount-link__arrow {
+  font-size: clamp(.95rem, 2.6vw, 1.15rem);
+  font-weight: 700;
+  color: var(--magenta-deep);
+  white-space: nowrap;
+}
+
 .fv-offer__note {
-  margin-top: .75rem;
-  font-size: 1rem;
+  margin-top: .72rem;
+  font-size: clamp(.94rem, 2.55vw, 1.08rem);
   line-height: 1.55;
   color: var(--sub);
   text-align: center;
+}
+.fv-offer__note strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 .fv-offer__note a {
   color: var(--text);
@@ -883,14 +995,29 @@ section { position: relative; }
   .fv-offer {
     max-width: 680px;
     margin: 0 auto;
-    padding: 1.2rem 2.2rem 2.6rem;
+    padding: 1.6rem 2.2rem 2.6rem;
     box-shadow: 0 4px 24px rgba(100, 60, 110, 0.08);
   }
   .fv-offer__card {
-    padding: 2.6rem 2.2rem 1.8rem;
+    padding: 2.8rem 2rem 1.8rem;
   }
-  .fv-offer__plans { gap: 1.6rem; }
-  .fv-plan__body { padding: 1.4rem 1.2rem; }
+  .fv-offer__scarcity {
+    padding: .52rem 1.8rem;
+  }
+  .fv-hero-price {
+    margin: .15rem 0 1.15rem;
+    padding: 1.15rem 1.2rem 1rem;
+  }
+  .fv-offer__plans { gap: 1.1rem; }
+  .fv-plan__head { padding: .6rem .4rem; }
+  .fv-plan__body { padding: .95rem .5rem 1.05rem; }
+  .fv-discount-link {
+    margin-top: 1.15rem;
+    padding: .68rem 1.4rem;
+  }
+  .fv-offer__note {
+    margin-top: .95rem;
+  }
 }
 
 /* =========================================================
@@ -2059,6 +2186,46 @@ section { position: relative; }
   line-height: 1.65;
   color: var(--text);
 }
+.ortho__retry {
+  margin-top: 1.6rem;
+  background: #fff9fc;
+  border: 1.5px solid #f0b8d9;
+  border-radius: 1rem;
+  padding: 1.2rem 1.4rem;
+  box-shadow: 0 3px 10px rgba(204, 75, 151, 0.08);
+}
+.ortho__retry-badge {
+  display: inline-block;
+  background: var(--magenta);
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 700;
+  padding: .2rem .95rem;
+  border-radius: 999px;
+  line-height: 1.35;
+}
+.ortho__retry-text {
+  margin-top: .65rem;
+  font-size: 1.28rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.ortho__retry-text strong {
+  color: #a81047;
+  font-weight: 900;
+}
+.ortho__retry-sub {
+  font-size: 1.15rem;
+  color: var(--sub);
+  margin-right: .5rem;
+}
+.ortho__retry-text a {
+  display: inline-block;
+  color: var(--magenta-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .ortho__body .note { margin-top: 2rem; }
 .ortho__body .btn { margin-top: 2.4rem; }
 
@@ -2319,6 +2486,46 @@ section { position: relative; }
 }
 .warranty__unit { font-size: 3.2rem; font-weight: 700; color: var(--ink); padding-bottom: 1.2rem; }
 .warranty__main { margin-top: 3.6rem; font-size: 3.2rem; font-weight: 700; color: var(--ink); }
+.warranty__single {
+  margin: 2.4rem auto 0;
+  max-width: 600px;
+  background: #f3fbfa;
+  border: 1.5px solid var(--mint-border);
+  border-radius: 1.2rem;
+  padding: 1.5rem 1.6rem;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(42, 168, 155, 0.08);
+}
+.warranty__single-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--mint-dark);
+  line-height: 1.4;
+}
+.warranty__single-head span {
+  display: inline-block;
+  background: var(--mint-main);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: .15rem .65rem;
+  border-radius: 4px;
+  line-height: 1.25;
+}
+.warranty__single-text {
+  margin-top: .75rem;
+  font-size: 1.32rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+.warranty__single-text strong {
+  color: var(--mint-dark);
+  font-weight: 700;
+}
 .warranty .rule { border: 0; height: 1px; background: #d3d0e6; margin: 2.6rem auto; max-width: 600px; }
 .warranty .btn { margin-top: 3.2rem; }
 
@@ -2589,11 +2796,24 @@ section { position: relative; }
 .campaign__cond { font-size: 1.2rem; color: var(--sub); }
 
 .plan {
-  margin-top: 2.8rem;
+  margin-top: 2.4rem;
   background: #fff;
+  border: 2px solid transparent;
   border-radius: 1.6rem;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 9rem;
+}
+.plan--single {
+  border-color: var(--mint-border);
+  box-shadow: 0 8px 24px rgba(42, 168, 155, 0.12);
+}
+.plan__card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 .plan__side {
   background: #f4f2f8;
@@ -2601,99 +2821,430 @@ section { position: relative; }
   text-align: center;
   font-size: 1.2rem;
   font-weight: 700;
-  padding: .4rem;
-  letter-spacing: .2em;
+  padding: .48rem .8rem;
+  letter-spacing: .12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+}
+.plan__side--mint {
+  background: #e5f7f4;
+  color: var(--mint-dark);
+}
+.plan__new-badge {
+  display: inline-block;
+  background: var(--mint-main);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: .04em;
+  padding: .1rem .6rem;
+  border-radius: 999px;
+  line-height: 1.3;
 }
 .plan__head {
   text-align: center;
   color: #fff;
   font-size: 2rem;
   font-weight: 700;
-  padding: 1.2rem;
+  padding: 1.2rem 1rem;
+  line-height: 1.3;
 }
+.plan__head-sub {
+  display: block;
+  margin-top: .22rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  opacity: .95;
+}
+.plan__head--mint { background: linear-gradient(135deg, #2fb3a5 0%, #23968a 100%); }
 .plan__head--pink { background: #d857a5; }
 .plan__head--lav { background: var(--lav); }
-.plan__content { padding: 2rem; text-align: center; }
-.plan__regular { font-size: 1.3rem; color: var(--sub); text-decoration: line-through; }
-.plan__after { font-size: 1.15rem; font-weight: 700; margin-top: .4rem; }
+.plan__content {
+  padding: 2rem 1.8rem 2.2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+.plan__regular { font-size: 1.28rem; color: var(--sub); text-decoration: line-through; }
+.plan__regular--plain { text-decoration: none; font-weight: 500; }
+.plan__after { font-size: 1.18rem; font-weight: 700; margin-top: .4rem; }
+.plan__after--mint { color: var(--mint-dark); }
 .plan__after--pink { color: var(--magenta); }
 .plan__after--lav { color: var(--lav-deep); }
 .plan__price {
-  font-size: 4.8rem;
+  font-size: 4.6rem;
   font-weight: 900;
   color: var(--ink);
   line-height: 1.1;
-  margin: .8rem 0 .2rem;
+  margin: .75rem 0 .2rem;
+  letter-spacing: -.01em;
 }
-.plan__yen { font-size: 1.4rem; font-weight: 700; color: var(--ink); }
-.plan__desc { font-size: 1.25rem; color: var(--sub); margin-top: 1.6rem; }
-.price .body-text { margin-top: 2.8rem; }
-.price .note { margin-top: 1.6rem; }
-.campaign-cond {
-  margin: 2rem auto 0;
-  max-width: 600px;
-  padding: 1.4rem 1.6rem;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid var(--gold-line);
-  border-radius: 1.2rem;
-  text-align: left;
-  scroll-margin-top: 9rem;
+.plan__yen { font-size: 1.38rem; font-weight: 700; color: var(--ink); }
+.plan__tax-sub {
+  display: inline-block;
+  margin-left: .45rem;
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--sub);
 }
-.campaign-cond__title {
-  font-size: 1.2rem;
+.plan__monthly {
+  margin-top: 1.1rem;
+  padding: .45rem 1.2rem;
+  border-radius: .75rem;
+  font-size: 1.22rem;
   font-weight: 700;
+  line-height: 1.4;
+}
+.plan__monthly strong {
+  font-size: 1.22em;
+  font-weight: 900;
+}
+.plan__monthly--mint {
+  background: #eaf8f6;
+  color: var(--mint-dark);
+}
+.plan__monthly--pink {
+  background: #fdeef6;
+  color: #a81047;
+}
+.plan__monthly--lav {
+  background: #f1efff;
+  color: #5648a0;
+}
+.plan__warranty-chip {
+  margin-top: .85rem;
+  display: inline-block;
+  padding: .26rem 1rem;
+  border-radius: 999px;
+  background: #faf7f2;
+  border: 1px solid var(--gold-line);
   color: var(--gold-deep);
-  letter-spacing: .04em;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.plan__desc {
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--sub);
+  margin-top: 1.4rem;
+}
+
+/* 片顎→上下顎 途中変更サポート */
+.upgrade-box {
+  margin: 2.8rem auto 0;
+  background: #fff;
+  border: 1.5px solid var(--mint-border);
+  border-radius: 1.6rem;
+  padding: 2rem 1.6rem;
+  box-shadow: 0 6px 20px rgba(42, 168, 155, 0.08);
+  text-align: center;
+}
+.upgrade-box__badge {
+  display: inline-block;
+  background: var(--mint-bg);
+  color: var(--mint-dark);
+  border: 1px solid var(--mint-border);
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: .25rem 1.2rem;
+  border-radius: 999px;
+}
+.upgrade-box__title {
+  margin-top: .9rem;
+  font-size: clamp(1.65rem, 4.5vw, 2.1rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.upgrade-box__flow {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.upgrade-box__step {
+  background: #f5fbfa;
+  border: 1px solid #cae9e4;
+  border-radius: 1.2rem;
+  padding: 1.35rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.upgrade-box__step--add {
+  background: #fff7fb;
+  border-color: #f0bfd9;
+}
+.upgrade-box__step-label {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--mint-dark);
+}
+.upgrade-box__step--add .upgrade-box__step-label {
+  color: var(--magenta-deep);
+}
+.upgrade-box__step-price {
+  margin-top: .35rem;
+  font-size: clamp(2.1rem, 5.8vw, 2.6rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.upgrade-box__step--add .upgrade-box__step-price {
+  color: #a81047;
+}
+.upgrade-box__step-price span {
+  font-size: .5em;
+  font-weight: 700;
+  margin-left: .15rem;
+}
+.upgrade-box__step-sub {
+  margin-top: .35rem;
+  font-size: 1.16rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.upgrade-box__plus {
+  margin: 0 auto;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--mint-main);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.upgrade-box__note {
+  margin-top: 1.4rem;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--sub);
+  text-align: left;
+}
+
+/* 各種割引・キャンペーン */
+.discounts {
+  margin: 3.2rem auto 0;
+  scroll-margin-top: 9rem;
+}
+.discounts__head {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+.discounts__eyebrow {
+  display: inline-block;
+  padding: .28rem 1.2rem;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--gold-line);
+  color: var(--gold-deep);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.discounts__title {
+  margin-top: .85rem;
+  font-size: clamp(1.9rem, 5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.discounts__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.8rem;
+}
+.discount-card {
+  background: #fff;
+  border-radius: 1.6rem;
+  padding: 2rem 1.8rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 9rem;
+}
+.discount-card--retry {
+  border: 2px solid #e79bc6;
+}
+.discount-card--season {
+  border: 2px solid var(--gold-line);
+}
+.discount-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: .5rem;
 }
-.campaign-cond__title::before {
+.discount-card__pill {
+  display: inline-block;
+  font-size: 1.12rem;
+  font-weight: 700;
+  padding: .24rem 1rem;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+.discount-card__pill--new {
+  background: var(--magenta);
+  color: #fff;
+}
+.discount-card__pill--season {
+  background: #b5154e;
+  color: #fff;
+}
+.discount-card__scope {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--magenta-deep);
+  background: var(--pink-light);
+  padding: .2rem .85rem;
+  border-radius: 4px;
+}
+.discount-card__name {
+  margin-top: 1.2rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  text-align: center;
+}
+.discount-card__name span {
+  display: block;
+  margin-top: .2rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--sub);
+}
+.discount-card__amount {
+  margin-top: .8rem;
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: #a81047;
+  line-height: 1.1;
+}
+.discount-card__amount strong {
+  font-size: 1.7em;
+  font-weight: 900;
+  margin-right: .08em;
+}
+.discount-card__cond {
+  margin-top: 1.4rem;
+  padding: 1.3rem 1.4rem;
+  background: #faf8fb;
+  border: 1px solid #ede5ef;
+  border-radius: 1rem;
+  text-align: left;
+  flex: 1;
+}
+.discount-card--season .discount-card__cond {
+  background: #fcfaf6;
+  border-color: #eadfc9;
+}
+.discount-card__cond-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--magenta-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.discount-card--season .discount-card__cond-title {
+  color: var(--gold-deep);
+}
+.discount-card__cond-title::before {
   content: "";
   width: .45rem;
   height: .45rem;
   border-radius: 50%;
-  background: var(--gold);
+  background: currentColor;
   flex-shrink: 0;
 }
-.campaign-cond__list {
+.discount-card__list {
   margin-top: .7rem;
   display: flex;
   flex-direction: column;
-  gap: .4rem;
-  font-size: 1.15rem;
-  line-height: 1.6;
+  gap: .45rem;
+  font-size: 1.22rem;
+  line-height: 1.65;
   color: var(--text);
 }
-.campaign-cond__list li {
+.discount-card__list li {
   position: relative;
-  padding-left: 1.2rem;
+  padding-left: 1.25rem;
 }
-.campaign-cond__list li::before {
+.discount-card__list li::before {
   content: "・";
   position: absolute;
   left: 0;
-  color: var(--gold-deep);
+  color: var(--magenta);
   font-weight: 700;
 }
-.campaign-cond__note {
-  margin-top: .7rem;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--sub);
+.discount-card--season .discount-card__list li::before {
+  color: var(--gold-deep);
 }
+.discount-card__list strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.discount-card__tip {
+  margin-top: 1.1rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--sub);
+  text-align: left;
+}
+.discounts__note {
+  margin-top: 1.4rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--sub);
+  text-align: center;
+}
+
+.price .body-text { margin-top: 2.6rem; text-align: center; }
+.price .note { margin-top: 1.6rem; }
 .price .btn { margin-top: 2.8rem; }
+
+@media (min-width: 560px) {
+  .upgrade-box__flow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+}
 
 @media (min-width: 768px) {
   .price { padding-bottom: 7rem; }
   .price__plans-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    margin-top: 3.6rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 3.4rem;
+    align-items: stretch;
   }
   .plan { margin-top: 0; }
-  .campaign { max-width: 600px; margin: 0 auto; }
+  .plan__content { padding: 2rem 1.4rem 2.2rem; }
+  .plan__price { font-size: 3.7rem; }
+  .plan__monthly { font-size: 1.16rem; padding: .42rem .9rem; }
+  .plan__desc { margin-top: auto; padding-top: 1.4rem; }
+  .campaign { max-width: 640px; margin: 0 auto; }
+  .upgrade-box { padding: 2.6rem 2.8rem; }
+  .discounts__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4rem;
+    align-items: stretch;
+  }
+  .discount-card { padding: 2.4rem 2.2rem; }
 }
 
 /* =========================================================
